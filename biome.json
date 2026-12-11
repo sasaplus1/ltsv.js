@@ -12,7 +12,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "suspicious": {
         "noControlCharactersInRegex": "off",
         "noExplicitAny": "off"
@@ -35,7 +35,7 @@
     }
   },
   "files": {
-    "includes": ["**", "!dist", "!node_modules", "!docs"]
+    "includes": ["**", "!.github/workflows", "!dist", "!docs", "!node_modules"]
   },
   "overrides": [
     {
