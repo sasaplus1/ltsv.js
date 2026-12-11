@@ -12,11 +12,13 @@ function enqueue(
   controller: ReadableStreamDefaultController<string>
 ): void {
   setTimeout(() => {
-    if (strings.length <= 0) {
+    const [head, ...rest] = strings;
+
+    if (head === undefined) {
       controller.close();
     } else {
-      controller.enqueue(strings[0]);
-      enqueue(strings.slice(1), controller);
+      controller.enqueue(head);
+      enqueue(rest, controller);
     }
   }, 0);
 }
