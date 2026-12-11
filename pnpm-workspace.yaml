@@ -1,2 +1,6 @@
-onlyBuiltDependencies:
-  - esbuild
+allowBuilds:
+  esbuild: true
+autoInstallPeers: false
+minimumReleaseAge: 10080
+strictPeerDependencies: true
+trustPolicy: no-downgrade
