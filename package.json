@@ -18,7 +18,7 @@
     "husky": "9.1.7",
     "lint-staged": "17.6.3",
     "npm-run-all2": "9.1.0",
-    "playwright": "1.65.1",
+    "playwright": "1.65.2",
     "rolldown": "1.4.0",
     "typedoc": "0.28.20",
     "typescript": "5.9.3",
