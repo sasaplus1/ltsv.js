@@ -81,6 +81,3 @@ typings/
 
 # Chrome data directory
 .chrome
-
-# TypeDoc output (deployed via GitHub Actions)
-docs/

@@ -20,7 +20,6 @@
     "npm-run-all2": "9.1.0",
     "playwright": "1.65.2",
     "rolldown": "1.4.0",
-    "typedoc": "0.28.20",
     "typescript": "6.0.3",
     "vite": "8.4.1",
     "vitest": "5.1.2"
@@ -82,7 +81,6 @@
   },
   "scripts": {
     "build": "rm -rf dist && run-p -l build:bundle build:types",
-    "build-documents": "typedoc",
     "build:bundle": "rolldown -c rolldown.config.ts",
     "build:types": "tsc -p tsconfig.build.json",
     "fix": "run-s fix:*",
