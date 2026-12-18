@@ -19,7 +19,7 @@
     "lint-staged": "17.7.0",
     "npm-run-all2": "9.1.0",
     "playwright": "1.66.0",
-    "rolldown": "1.4.0",
+    "rolldown": "1.5.0",
     "typescript": "7.0.2",
     "vite": "8.4.2",
     "vitest": "5.1.2"
