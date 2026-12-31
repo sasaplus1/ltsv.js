@@ -64,7 +64,12 @@ describe('validator', () => {
   });
 
   describe('#isValidValue()', () => {
-    // match to /^[\\x01-\\x08\\x0B\\x0C\\x0E-\\xFF]*$/
+    it('should accept multibyte text without allowing field delimiters', () => {
+      assert(isValidValue('こんにちは€🌍'));
+      for (const separator of ['\x00', '\t', '\n', '\r']) {
+        assert(!isValidValue('こんにちは' + separator + '🌍'));
+      }
+    });
 
     it('should return true if arg is valid value', () => {
       // without:

@@ -4,6 +4,14 @@ import { parse, parseLine, parseLineStrict, parseStrict } from '../src/parser';
 
 describe('parser', () => {
   describe('#parse()', () => {
+    it('should keep __proto__ as an ordinary field', () => {
+      const line = '__proto__:first\ta:b\t__proto__:last';
+      const expected = { ['__proto__']: 'last', a: 'b' };
+
+      assert.deepStrictEqual(parse(line), [expected]);
+      assert.deepStrictEqual(parseLineStrict(line), expected);
+    });
+
     it('should return array', () => {
       assert.deepStrictEqual(parse('l1:v1\tl2:v2'), [{ l1: 'v1', l2: 'v2' }]);
       assert.deepStrictEqual(parse('l1:v1\tl2:v2\nl3:v3\tl4:v4\n'), [
@@ -206,6 +214,12 @@ describe('parser', () => {
   });
 
   describe('#parseLineStrict()', () => {
+    it('should parse multibyte values', () => {
+      assert.deepStrictEqual(parseLineStrict('msg:こんにちは🌍'), {
+        msg: 'こんにちは🌍'
+      });
+    });
+
     it('should return object', () => {
       assert.deepStrictEqual(parseLineStrict('label1:value1\tlabel2:value2'), {
         label1: 'value1',

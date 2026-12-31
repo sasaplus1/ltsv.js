@@ -1,6 +1,6 @@
 import { assert, describe, it } from 'vitest';
 
-import { format, formatStrict } from '../src/formatter';
+import { format, formatStrict, stringify } from '../src/formatter';
 
 describe('formatter', () => {
   describe('#format()', () => {
@@ -125,6 +125,10 @@ describe('formatter', () => {
   });
 
   describe('#formatStrict()', () => {
+    it('should format multibyte values', () => {
+      assert(formatStrict({ msg: 'こんにちは🌍' }) === 'msg:こんにちは🌍');
+    });
+
     it('should generate LTSV string from object', () => {
       assert(
         formatStrict({
@@ -213,6 +217,8 @@ describe('formatter', () => {
   });
 
   describe('#stringify()', () => {
-    it.skip('not impelemented');
+    it('should stringify multibyte values in strict mode', () => {
+      assert(stringify({ price: '€5' }, { strict: true }) === 'price:€5');
+    });
   });
 });
