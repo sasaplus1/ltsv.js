@@ -60,7 +60,17 @@ function baseParseLine(line: string | undefined, strict: boolean): LtsvRecord {
   for (let i = 0, len = fields.length; i < len; ++i) {
     const { label, value } = splitField(fields[i], strict);
 
-    record[label] = value;
+    if (label === '__proto__') {
+      // Define a normal field without invoking the inherited setter.
+      Object.defineProperty(record, label, {
+        value,
+        enumerable: true,
+        configurable: true,
+        writable: true
+      });
+    } else {
+      record[label] = value;
+    }
   }
 
   return record;

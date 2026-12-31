@@ -13,6 +13,6 @@ export function isValidLabel(label: string): boolean {
  * @param value
  */
 export function isValidValue(value: string): boolean {
-  // eslint-disable-next-line no-control-regex
-  return /^[\x01-\x08\x0B\x0C\x0E-\xFF]*$/.test(value);
+  // LTSV excludes four ASCII bytes. UTF-8 multibyte sequences contain none of them.
+  return !/[\x00\t\n\r]/.test(value);
 }
